@@ -44,4 +44,15 @@ public class UserFixture {
             client.deleteUser(accessToken);
         }
     }
+
+    @Step("Удаление пользователя через API по email и паролю")
+    public static void deleteByCredentials(StellarBurgersApiClient client, String email, String password) {
+        Response response = client.login(new User(email, password, null));
+        if (response.statusCode() == SC_OK) {
+            String accessToken = response.path("accessToken");
+            if (accessToken != null) {
+                client.deleteUser(accessToken);
+            }
+        }
+    }
 }

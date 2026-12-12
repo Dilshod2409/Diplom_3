@@ -7,15 +7,28 @@ import io.qameta.allure.junit4.DisplayName;
 import org.example.LoginPage;
 import org.example.MainPage;
 import org.example.RegisterPage;
+import org.example.api.StellarBurgersApiClient;
 import org.example.base.BaseTest;
+import org.example.utils.UserFixture;
 import org.example.utils.UserGenerator;
+import org.junit.After;
 import org.junit.Assert;
 import org.junit.Test;
-
 
 @Epic("Stellar Burgers")
 @Feature("Регистрация")
 public class RegistrationTest extends BaseTest {
+
+    private String registeredEmail;
+    private String registeredPassword;
+
+    @After
+    public void deleteRegisteredUser() {
+        if (registeredEmail != null && registeredPassword != null) {
+            StellarBurgersApiClient apiClient = new StellarBurgersApiClient();
+            UserFixture.deleteByCredentials(apiClient, registeredEmail, registeredPassword);
+        }
+    }
 
     @Test
     @DisplayName("Успешная регистрация нового пользователя")
@@ -28,6 +41,9 @@ public class RegistrationTest extends BaseTest {
         MainPage mainPage = new MainPage(driver);
         LoginPage loginPage = mainPage.clickLoginButton();
         RegisterPage registerPage = loginPage.clickRegisterLink();
+
+        registeredEmail = email;
+        registeredPassword = password;
         registerPage.register(name, email, password);
 
         driver.get(config.getProperty("base.url"));

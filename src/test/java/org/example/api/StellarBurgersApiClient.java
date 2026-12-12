@@ -36,6 +36,15 @@ public class StellarBurgersApiClient {
                 .post("/api/auth/register");
     }
 
+    @Step("API: авторизация пользователя {user.email}")
+    public Response login(User user) {
+        return given()
+                .spec(requestSpec)
+                .body(user)
+                .when()
+                .post("/api/auth/login");
+    }
+
     @Step("API: удаление пользователя по токену")
     public Response deleteUser(String accessToken) {
         return given()
